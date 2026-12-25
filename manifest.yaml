@@ -1,0 +1,177 @@
+schema: 1
+name: sesamex-nx7-yolov12
+chip: NX-7100-D032-L
+bstnnx: bst_ai_tools 2.2.0-a2000l (BSTNNX FP16)
+bsnnrt: 0.13 (board libbsnnrt v1.5.7)
+precision: f16
+input:
+  size:
+  - 640
+  - 640
+  format: RGB
+  mean: 0
+  scale: 0.00390625
+task:
+  description: object detection (COCO, 80 classes)
+  chips:
+    a2000l:
+    - variant: yolo12n
+      fps_sampbench: 606.06
+      files:
+        metadata.bin:
+          size: 226
+          sha256: d1b4136015f87b4a4f5c95d5be988343622d75922ace7302a6b2b20bc349e730
+        weight_0.bin:
+          size: 8167200
+          sha256: 7b3d7fb3f55989b3aa119231eab3f357f772a531f8a397c36ccf91636beefb3c
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 264440
+          sha256: 39286a03c6a1f6d323746f84e5f12d9dd577b493dc4042cfdf2b2fe18bdfd222
+        rvv_lib.bin:
+          size: 163840
+          sha256: 2812bc1643442aab55f7572b44467a748e9bbd124c199327deb5bf42dda7ffe1
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov12_det/yolo12n_build.log (2026-12-15)
+        board:
+          date: 2026-12-19
+          images: 100 (COCO test split, random, seed 0)
+          reference: onnxruntime FP32 (conversion/assets/onnx/yolo12n.onnx)
+          min_cosine_similarity: '0.999997057'
+          max_mae: '0.011774890'
+          max_abs_error: '44.204544'
+          tensors_passed: 1/1
+          result: PASS
+    - variant: yolo12s
+      fps_sampbench: 422.12
+      files:
+        metadata.bin:
+          size: 226
+          sha256: 141dac6a3287d14ba9d62a130c413ba790a062fe9b92cbfacbd3cde1d1f04663
+        weight_0.bin:
+          size: 21467232
+          sha256: dc3626f525fbcff4d4f2994de3c2d100debc1a7ca668bc1cf945e4d1101cb2bc
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 292660
+          sha256: 7b513ea76a06126a3eeac82681e386a74de2ba3ea07ff4b660932ee2f6c9dda8
+        rvv_lib.bin:
+          size: 163840
+          sha256: 2812bc1643442aab55f7572b44467a748e9bbd124c199327deb5bf42dda7ffe1
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov12_det/yolo12s_build.log (2026-12-15)
+        board:
+          date: 2026-12-19
+          images: 100 (COCO test split, random, seed 0)
+          reference: onnxruntime FP32 (conversion/assets/onnx/yolo12s.onnx)
+          min_cosine_similarity: '0.999997920'
+          max_mae: '0.007417398'
+          max_abs_error: '91.065369'
+          tensors_passed: 1/1
+          result: PASS
+    - variant: yolo12m
+      fps_sampbench: 249.56
+      files:
+        metadata.bin:
+          size: 231
+          sha256: 7f5533e7cee4cf5532120952d03807cd4c753622a591d7aa77afbb32dbbaaefc
+        weight_0.bin:
+          size: 42758464
+          sha256: 14fbe286e0d8bb4bfc1eb177e465cfce8af86ade561a2c89c2d0190a2e5414c1
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 340464
+          sha256: 2b2b94df2c9c0c6e1969f396b918f7ec394110aafce5fb31fc447e91b01367a9
+        rvv_lib.bin:
+          size: 163840
+          sha256: 2812bc1643442aab55f7572b44467a748e9bbd124c199327deb5bf42dda7ffe1
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov12_det/yolo12m_build.log (2026-12-15)
+        board:
+          date: 2026-12-19
+          images: 100 (COCO test split, random, seed 0)
+          reference: onnxruntime FP32 (conversion/assets/onnx/yolo12m.onnx)
+          min_cosine_similarity: '0.999999381'
+          max_mae: '0.008199282'
+          max_abs_error: '17.817261'
+          tensors_passed: 1/1
+          result: PASS
+    - variant: yolo12l
+      fps_sampbench: 157.83
+      files:
+        metadata.bin:
+          size: 231
+          sha256: 25419ee7bd9ce3525f5c0996afdde0775cc4ee0e300fe71db0230f217dcff5c7
+        weight_0.bin:
+          size: 55457088
+          sha256: c56c7ad671e4d148f8d5d9d6e0e3fa257a103c41669e2ea66ae2b680c058b3ee
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 546708
+          sha256: 61e788d295d90e32976860e6713144cdee96d89260c04fe16a45a29c043de073
+        rvv_lib.bin:
+          size: 163840
+          sha256: f72b76102ffe7e39a487f8b2c44dc68a7491d40022ffcfe9fafcf951cb88d9e7
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov12_det/yolo12l_build.log (2026-12-15)
+        board:
+          date: 2026-12-19
+          images: 100 (COCO test split, random, seed 0)
+          reference: onnxruntime FP32 (conversion/assets/onnx/yolo12l.onnx)
+          min_cosine_similarity: '0.999999009'
+          max_mae: '0.010337531'
+          max_abs_error: '36.259598'
+          tensors_passed: 1/1
+          result: PASS
+    - variant: yolo12x
+      fps_sampbench: 84.50
+      files:
+        metadata.bin:
+          size: 231
+          sha256: 06e1e368af00b899bdb3d11b519feb9e1b6b57459a51a874ff4e72f127cf45c8
+        weight_0.bin:
+          size: 121160512
+          sha256: cf2b09ac5bc012db0ffd04aff1dcc17a7eee7531918ebb15ab4fb8249535f37b
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 675228
+          sha256: a0b582871b33880b0f43e7da205124d06465b14ddbdac35cd0ed22fe3eb7cc86
+        rvv_lib.bin:
+          size: 163840
+          sha256: f72b76102ffe7e39a487f8b2c44dc68a7491d40022ffcfe9fafcf951cb88d9e7
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov12_det/yolo12x_build.log (2026-12-15)
+        board:
+          date: 2026-12-19
+          images: 100 (COCO test split, random, seed 0)
+          reference: onnxruntime FP32 (conversion/assets/onnx/yolo12x.onnx)
+          min_cosine_similarity: '0.999999239'
+          max_mae: '0.007438748'
+          max_abs_error: '24.096466'
+          tensors_passed: 1/1
+          result: PASS

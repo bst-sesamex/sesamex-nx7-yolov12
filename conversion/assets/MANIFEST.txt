@@ -1,0 +1,20 @@
+# YOLO12 conversion assets — upstream checkpoints and exported ONNX
+#
+# The .pt checkpoints and .onnx files below ARE stored in Git so the repo is
+# self-contained: conversion -> compile -> board test can be reproduced from
+# this repository alone. Sizes and SHA256 are listed for verification
+# (checked by tools/verify_assets.py). The ONNX can also be regenerated
+# from the .pt with ../export_onnx_yolo.py.
+#
+# file                                  size        sha256
+# ------------------------------------  ----------  ----------------------------------------------------------------
+pt/yolo12l.pt                          53699086     0babd8dc8f775bb64bb052debdff3d8b9e9b57efa9d7bfa11c84bb82c3fec336
+pt/yolo12m.pt                          40904955     4c6d179786eddf6134ee469ae2f4ce04cbe4e9d1a47d6b669d9cd6b9c6c513d8
+pt/yolo12n.pt                          5595063      419ff3dca37d69bacc93a50fa0c186a1c6f9fe62fae0f108b0872829689e9ca6
+pt/yolo12s.pt                          19006455     e915c2c4286e3f6f8610ef106fa3f94a7b8c19b30eccede5887e22c33ef75f58
+pt/yolo12x.pt                          119322638    682ce8dadee004dbe964950f1bf3eda451671815a6ed62db80b398916b9b7c6f
+onnx/yolo12l.onnx                      106086310    51ec0545bb483fcc5ffe4aaf3cff0b6720e270bbda025c90cfafd28791a9e6ae
+onnx/yolo12m.onnx                      81020819     9dee7fe32cd84b7eb84fdd30d8a61199635851534cc6615c002e272a499a24de
+onnx/yolo12n.onnx                      10705345     90328250523788755f0c2b642e085261bc58dfab784c66ef08d4087dd4173f44
+onnx/yolo12s.onnx                      37389836     0cea90c8cc1a19b5f74371ec370e450d36b682307169cc116f394faec092b5e0
+onnx/yolo12x.onnx                      237026298    f883d6049a38982a00bce8b5adbbed5f96d6e7e3a8ec1437b32cd6cd278c17d5
